@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Dropshipping Empire — ₹1L/Month Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060810;
+    --bg2: #0a0d17;
+    --bg3: #0f1220;
+    --card: #111525;
+    --card2: #161a2e;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.11);
+    --cyan: #00E5FF;
+    --cyan2: #00B8CC;
+    --green: #00FF88;
+    --green2: #00CC6A;
+    --pink: #FF3D7F;
+    --yellow: #FFE500;
+    --orange: #FF6B35;
+    --purple: #9B59FF;
+    --text: #EEF0F8;
+    --muted: #6b7191;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 64px 40px 56px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,229,255,0.08) 0%, rgba(0,255,136,0.04) 40%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,229,255,0.07);
+    border: 1px solid rgba(0,229,255,0.25);
+    color: var(--cyan);
+    font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 100px; margin-bottom: 24px;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-size: clamp(34px, 5.5vw, 62px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+  }
+  .h1-line1 { color: var(--text); }
+  .h1-line2 {
+    background: linear-gradient(90deg, var(--cyan) 0%, var(--green) 60%, var(--yellow) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub { font-size: 16px; color: var(--muted); max-width: 560px; margin: 0 auto 36px; font-weight: 400; }
+  .hero-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+  .pill {
+    background: var(--card); border: 1px solid var(--border2);
+    padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; color: var(--muted);
+  }
+  .pill strong { color: var(--text); font-weight: 600; }
+  .hero-stats { display: flex; justify-content: center; gap: 0; flex-wrap: wrap; }
+  .stat-block {
+    padding: 16px 32px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-block:last-child { border-right: none; }
+  .stat-num { font-size: 30px; font-weight: 800; font-family: var(--mono); color: var(--cyan); }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; letter-spacing: 0.5px; }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; gap: 2px;
+    padding: 10px 24px;
+    background: rgba(6,8,16,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .nav::-webkit-scrollbar { height: 0; }
+  .nav-btn {
+    background: none; border: none;
+    color: var(--muted); font-family: 'Outfit', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 8px 16px; border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .nav-btn:hover { color: var(--text); background: var(--card); }
+  .nav-btn.active {
+    background: rgba(0,229,255,0.1);
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.22);
+  }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 44px 32px; max-width: 1120px; margin: 0 auto; }
+  .section.active { display: block; }
+  .sec-title { font-size: 24px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
+  .sec-desc { font-size: 14px; color: var(--muted); margin-bottom: 32px; max-width: 680px; }
+
+  /* ── GRIDS ── */
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card-cyan  { border-top: 2px solid var(--cyan); }
+  .card-green { border-top: 2px solid var(--green); }
+  .card-pink  { border-top: 2px solid var(--pink); }
+  .card-yellow{ border-top: 2px solid var(--yellow); }
+  .card-purple{ border-top: 2px solid var(--purple); }
+  .card-orange{ border-top: 2px solid var(--orange); }
+
+  /* ── TOOL CARDS ── */
+  .tool-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .tool-emoji { font-size: 26px; line-height: 1; margin-top: 2px; }
+  .tool-meta { flex: 1; }
+  .tool-name { font-size: 15px; font-weight: 700; margin-bottom: 1px; }
+  .tool-role { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .tool-desc { font-size: 13px; color: #9ca0be; line-height: 1.55; margin-bottom: 10px; }
+  .tool-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .cost-tag {
+    font-size: 11px; font-weight: 600; font-family: var(--mono);
+    padding: 3px 9px; border-radius: 6px;
+  }
+  .cost-free { background: rgba(0,255,136,0.1); color: var(--green); border: 1px solid rgba(0,255,136,0.2); }
+  .cost-paid { background: rgba(255,107,53,0.1); color: var(--orange); border: 1px solid rgba(255,107,53,0.2); }
+  .secret-badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    background: rgba(255,61,127,0.12); color: var(--pink);
+    border: 1px solid rgba(255,61,127,0.25);
+    padding: 2px 8px; border-radius: 5px;
+  }
+
+  /* ── HACK CARDS ── */
+  .hack-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .hack-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+  }
+  .hack-card.h-cyan::before  { background: var(--cyan); }
+  .hack-card.h-green::before { background: var(--green); }
+  .hack-card.h-pink::before  { background: var(--pink); }
+  .hack-card.h-yellow::before{ background: var(--yellow); }
+  .hack-card.h-purple::before{ background: var(--purple); }
+  .hack-card.h-orange::before{ background: var(--orange); }
+  .hack-card:hover { border-color: var(--border2); }
+  .hack-num {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 42px; font-weight: 900; font-family: var(--mono);
+    color: rgba(255,255,255,0.04); line-height: 1;
+  }
+  .hack-icon { font-size: 22px; margin-bottom: 10px; }
+  .hack-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .hack-body { font-size: 13px; color: #9ca0be; line-height: 1.6; }
+  .hack-tip {
+    margin-top: 10px;
+    background: rgba(255,229,0,0.05);
+    border: 1px solid rgba(255,229,0,0.12);
+    border-radius: 8px; padding: 8px 12px;
+    font-size: 12px; color: #c9b800;
+    font-family: var(--mono);
+  }
+
+  /* ── PIPELINE ── */
+  .pipeline { display: flex; flex-direction: column; gap: 0; }
+  .pipeline-step {
+    display: flex; gap: 20px; align-items: flex-start;
+    position: relative; padding-left: 0;
+  }
+  .pipeline-step:not(:last-child)::after {
+    content: '';
+    position: absolute; left: 19px; top: 46px;
+    width: 1px; height: calc(100% - 20px);
+    background: linear-gradient(to bottom, rgba(0,229,255,0.3), transparent);
+  }
+  .step-circle {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; font-family: var(--mono);
+    background: var(--card2); border: 1px solid var(--cyan);
+    color: var(--cyan); margin-top: 4px;
+    box-shadow: 0 0 16px rgba(0,229,255,0.15);
+  }
+  .step-body { flex: 1; padding-bottom: 28px; }
+  .step-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .step-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.6; }
+  .step-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; font-weight: 600; font-family: var(--mono);
+    padding: 3px 9px; border-radius: 6px; border: 1px solid;
+  }
+  .tag-c { background: rgba(0,229,255,0.08); color: var(--cyan); border-color: rgba(0,229,255,0.2); }
+  .tag-g { background: rgba(0,255,136,0.08); color: var(--green); border-color: rgba(0,255,136,0.2); }
+  .tag-p { background: rgba(155,89,255,0.08); color: var(--purple); border-color: rgba(155,89,255,0.2); }
+  .tag-y { background: rgba(255,229,0,0.08); color: var(--yellow); border-color: rgba(255,229,0,0.2); }
+  .tag-r { background: rgba(255,61,127,0.08); color: var(--pink); border-color: rgba(255,61,127,0.2); }
+  .tag-o { background: rgba(255,107,53,0.08); color: var(--orange); border-color: rgba(255,107,53,0.2); }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    border-radius: 12px; padding: 14px 18px;
+    font-size: 13px; margin-bottom: 24px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .alert-cyan {
+    background: rgba(0,229,255,0.05); border: 1px solid rgba(0,229,255,0.18); color: #7dd8e8;
+  }
+  .alert-yellow {
+    background: rgba(255,229,0,0.05); border: 1px solid rgba(255,229,0,0.18); color: #c9b800;
+  }
+  .alert-green {
+    background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.18); color: #00cc6a;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ── PRODUCT TABLE ── */
+  .product-table { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+  .pt-head {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
+    background: var(--card2); padding: 12px 18px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+    gap: 8px;
+  }
+  .pt-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
+    padding: 14px 18px; gap: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 13px; align-items: center;
+    transition: background 0.15s;
+  }
+  .pt-row:hover { background: var(--card2); }
+  .pt-name { font-weight: 600; color: var(--text); }
+  .pt-margin { font-family: var(--mono); font-weight: 600; color: var(--green); }
+  .pt-vol { font-family: var(--mono); color: var(--cyan); }
+  .pt-comp { font-size: 11px; font-weight: 600; }
+  .comp-low { color: var(--green); }
+  .comp-med { color: var(--yellow); }
+  .comp-hi  { color: var(--pink); }
+  .profit-badge {
+    display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600;
+    padding: 3px 9px; border-radius: 6px;
+    background: rgba(0,255,136,0.1); color: var(--green);
+    border: 1px solid rgba(0,255,136,0.2);
+  }
+
+  /* ── CALCULATOR ── */
+  .calc-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 640px) { .calc-wrap { grid-template-columns: 1fr; } }
+  .calc-label {
+    font-size: 13px; color: var(--muted); margin-bottom: 8px;
+    display: flex; justify-content: space-between;
+  }
+  .calc-label span { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--text); }
+  .calc-slider {
+    width: 100%; -webkit-appearance: none;
+    height: 3px; border-radius: 2px;
+    background: var(--card2); outline: none; margin-bottom: 20px;
+    cursor: pointer;
+  }
+  .calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--cyan); cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,229,255,0.5);
+  }
+  .result-panel {
+    background: linear-gradient(135deg, rgba(0,229,255,0.06), rgba(0,255,136,0.03));
+    border: 1px solid rgba(0,229,255,0.2); border-radius: 14px; padding: 24px; text-align: center;
+    margin-bottom: 14px;
+  }
+  .res-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .res-num {
+    font-size: 44px; font-weight: 800; font-family: var(--mono);
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 4px;
+  }
+  .res-sub { font-size: 13px; color: var(--muted); }
+  .breakdown { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .br-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px; border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .br-row:first-child { border-top: none; }
+  .br-row .v { font-family: var(--mono); font-weight: 600; color: var(--green); }
+  .br-row.total { background: rgba(0,229,255,0.04); }
+  .br-row.total .v { color: var(--cyan); }
+
+  /* ── TIMELINE ── */
+  .timeline { display: flex; flex-direction: column; gap: 10px; }
+  .tl {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+  .tl:hover { border-color: var(--border2); }
+  .tl-badge {
+    font-family: var(--mono); font-size: 10px; font-weight: 600;
+    letter-spacing: 1px; white-space: nowrap; min-width: 60px;
+    padding: 4px 8px; border-radius: 7px; text-align: center; margin-top: 2px; flex-shrink: 0;
+    background: rgba(0,229,255,0.08); color: var(--cyan); border: 1px solid rgba(0,229,255,0.2);
+  }
+  .tl-badge.gold { background: rgba(255,229,0,0.08); color: var(--yellow); border-color: rgba(255,229,0,0.2); }
+  .tl-badge.green { background: rgba(0,255,136,0.08); color: var(--green); border-color: rgba(0,255,136,0.2); }
+  .tl-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .tl-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .tl-kpi {
+    margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .kpi {
+    font-size: 11px; font-weight: 600; font-family: var(--mono);
+    background: var(--bg3); border: 1px solid var(--border2);
+    padding: 3px 8px; border-radius: 6px; color: var(--muted);
+  }
+
+  /* ── PROMPT ── */
+  .prompt-block {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; margin-bottom: 16px; position: relative;
+  }
+  .prompt-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--cyan); font-family: var(--mono);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .prompt-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .prompt-text {
+    font-family: var(--mono); font-size: 12px; color: #8dc6e8;
+    line-height: 1.75; white-space: pre-wrap; word-break: break-word;
+  }
+  .copy-btn {
+    position: absolute; top: 14px; right: 14px;
+    background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.2);
+    color: var(--cyan); font-size: 11px; font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    padding: 5px 12px; border-radius: 7px; cursor: pointer; transition: all 0.2s;
+  }
+  .copy-btn:hover { background: rgba(0,229,255,0.15); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--card2); border-radius: 3px; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero { padding: 44px 20px 40px; }
+    .stat-block { padding: 14px 18px; }
+    .nav { padding: 8px 14px; }
+    .section { padding: 28px 16px; }
+    .pt-head, .pt-row { grid-template-columns: 2fr 1fr 1fr; }
+    .pt-head > *:nth-child(4), .pt-head > *:nth-child(5),
+    .pt-row > *:nth-child(4), .pt-row > *:nth-child(5) { display: none; }
+  }
+  @media (max-width: 400px) {
+    .hero-stats { flex-direction: column; align-items: center; }
+    .stat-block { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+
+  /* divider */
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+  .sub-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; margin-top: 32px; }
+  .sub-desc { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge"><div class="badge-dot"></div>Zero Inventory · Zero Calls · Full Automation</div>
+  <h1>
+    <div class="h1-line1">AI Dropshipping Empire</div>
+    <div class="h1-line2">₹1,00,000/Month Blueprint</div>
+  </h1>
+  <p class="hero-sub">The complete underground playbook — every secret tool, every sneaky growth hack, every automation trigger to build a fully AI-run store. No stock. No warehouse. No staff.</p>
+  <div class="hero-pills">
+    <div class="pill"><strong>12 AI tools</strong> revealed</div>
+    <div class="pill"><strong>15 growth hacks</strong> documented</div>
+    <div class="pill"><strong>Shopify + AliExpress</strong> pipeline</div>
+    <div class="pill"><strong>0 customer calls</strong> needed</div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-block"><div class="stat-num">₹1L</div><div class="stat-label">Monthly Target</div></div>
+    <div class="stat-block"><div class="stat-num">2–3 hrs</div><div class="stat-label">Per week setup</div></div>
+    <div class="stat-block"><div class="stat-num">₹8K</div><div class="stat-label">Startup cost</div></div>
+    <div class="stat-block"><div class="stat-num">60–80%</div><div class="stat-label">Profit margin</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showTab('tools')">🛠 AI Arsenal</button>
+  <button class="nav-btn" onclick="showTab('products')">📦 Winning Products</button>
+  <button class="nav-btn" onclick="showTab('pipeline')">⚡ Automation</button>
+  <button class="nav-btn" onclick="showTab('hacks')">🕵️ Growth Hacks</button>
+  <button class="nav-btn" onclick="showTab('calculator')">💰 Calculator</button>
+  <button class="nav-btn" onclick="showTab('prompts')">📋 AI Prompts</button>
+  <button class="nav-btn" onclick="showTab('roadmap')">📅 90-Day Plan</button>
+</nav>
+
+<!-- ===================== AI ARSENAL ===================== -->
+<section id="tools" class="section active">
+  <div class="sec-title">The Secret AI Arsenal</div>
+  <p class="sec-desc">12 tools that together replace a 5-person team. Most people only know 3 of these — the rest are your unfair advantage.</p>
+
+  <div class="sub-title">🏪 Store Infrastructure</div>
+  <p class="sub-desc">The non-negotiable foundation layer.</p>
+  <div class="grid3" style="margin-bottom: 32px;">
+    <div class="card card-cyan">
+      <div class="tool-top">
+        <div class="tool-emoji">🛍️</div>
+        <div class="tool-meta">
+          <div class="tool-name">Shopify</div>
+          <div class="tool-role">Store Platform</div>
+        </div>
+      </div>
+      <div class="tool-desc">The industry standard. Native AI features: Magic Descriptions, AI-powered product tagging, and the Shopify Inbox chatbot. App ecosystem does the heavy lifting.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">₹1,700/mo (Basic)</span></div>
+    </div>
+    <div class="card card-green">
+      <div class="tool-top">
+        <div class="tool-emoji">🔄</div>
+        <div class="tool-meta">
+          <div class="tool-name">AutoDS</div>
+          <div class="tool-role">Order Fulfillment AI</div>
+        </div>
+      </div>
+      <div class="tool-desc">Auto-imports products, auto-adjusts prices when supplier prices change, auto-places orders when customers buy. The true zero-touch fulfillment engine.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">~₹2,500/mo</span><span class="secret-badge">🔥 Secret</span></div>
+    </div>
+    <div class="card card-purple">
+      <div class="tool-top">
+        <div class="tool-emoji">🌐</div>
+        <div class="tool-meta">
+          <div class="tool-name">Spocket</div>
+          <div class="tool-role">US/EU/India Suppliers</div>
+        </div>
+      </div>
+      <div class="tool-desc">AliExpress takes 20–45 days. Spocket suppliers ship in 3–7 days from local warehouses. This single switch kills 80% of refund requests instantly.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">~₹2,000/mo</span><span class="secret-badge">💎 Upgrade</span></div>
+    </div>
+  </div>
+
+  <div class="sub-title">🔍 Product Research (The Real Weapons)</div>
+  <p class="sub-desc">These spy tools show you what's already selling before you list a single product.</p>
+  <div class="grid3" style="margin-bottom: 32px;">
+    <div class="card card-pink">
+      <div class="tool-top">
+        <div class="tool-emoji">🕵️</div>
+        <div class="tool-meta">
+          <div class="tool-name">Minea</div>
+          <div class="tool-role">Facebook Ad Spy Tool</div>
+        </div>
+      </div>
+      <div class="tool-desc">Spy on 200M+ Facebook ads filtered by engagement, likes, shares, and niche. See exactly which products are printing money for competitors RIGHT NOW. The #1 product research shortcut.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">~₹3,300/mo</span><span class="secret-badge">🔥 Must-Have</span></div>
+    </div>
+    <div class="card card-yellow">
+      <div class="tool-top">
+        <div class="tool-emoji">🎵</div>
+        <div class="tool-meta">
+          <div class="tool-name">PiPiAds</div>
+          <div class="tool-role">TikTok Ad Spy Tool</div>
+        </div>
+      </div>
+      <div class="tool-desc">The TikTok-equivalent of Minea. Search winning TikTok product ads by niche, engagement rate, and date. TikTok trends travel to Insta/FB — spot them 2 weeks early here.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">~₹2,900/mo</span><span class="secret-badge">🔥 Secret</span></div>
+    </div>
+    <div class="card card-cyan">
+      <div class="tool-top">
+        <div class="tool-emoji">🔬</div>
+        <div class="tool-meta">
+          <div class="tool-name">Dropship.io</div>
+          <div class="tool-role">Store Sales Intelligence</div>
+        </div>
+      </div>
+      <div class="tool-desc">Enter any Shopify URL and see their estimated monthly revenue, bestsellers, traffic sources, and price points. Reverse-engineer any winning store in 30 seconds.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">~₹2,500/mo</span><span class="secret-badge">💎 Unfair Edge</span></div>
+    </div>
+  </div>
+
+  <div class="sub-title">🤖 AI Content & Conversion Layer</div>
+  <p class="sub-desc">Removes every human from the content creation and customer journey.</p>
+  <div class="grid3" style="margin-bottom: 32px;">
+    <div class="card card-orange">
+      <div class="tool-top">
+        <div class="tool-emoji">🎨</div>
+        <div class="tool-meta">
+          <div class="tool-name">AdCreative.ai</div>
+          <div class="tool-role">AI Ad Generator</div>
+        </div>
+      </div>
+      <div class="tool-desc">Generates high-converting Facebook and Google ad creatives in 30 seconds. Trained on performance data from $1B+ in ad spend. CTR averages 14× better than manual creatives.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">~₹2,800/mo</span><span class="secret-badge">🔥 Secret</span></div>
+    </div>
+    <div class="card card-green">
+      <div class="tool-top">
+        <div class="tool-emoji">💬</div>
+        <div class="tool-meta">
+          <div class="tool-name">Tidio AI (Lyro)</div>
+          <div class="tool-role">Zero-Human Support Bot</div>
+        </div>
+      </div>
+      <div class="tool-desc">The Lyro AI engine resolves 70% of customer queries automatically — order status, returns, shipping delays, product questions. You never pick up a call or type a reply.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">~₹2,000/mo</span></div>
+    </div>
+    <div class="card card-purple">
+      <div class="tool-top">
+        <div class="tool-emoji">📧</div>
+        <div class="tool-meta">
+          <div class="tool-name">Klaviyo</div>
+          <div class="tool-role">Revenue Automation Email</div>
+        </div>
+      </div>
+      <div class="tool-desc">Set-and-forget email flows: abandoned cart (30% recovery rate), win-back sequences, post-purchase upsell, VIP customer flows. Averages ₹40–₹80 extra revenue per customer automatically.</div>
+      <div class="tool-footer"><span class="cost-tag cost-free">Free up to 250 contacts</span></div>
+    </div>
+    <div class="card card-cyan">
+      <div class="tool-top">
+        <div class="tool-emoji">⬆️</div>
+        <div class="tool-meta">
+          <div class="tool-name">ReConvert</div>
+          <div class="tool-role">Post-Purchase Upsell</div>
+        </div>
+      </div>
+      <div class="tool-desc">Shows a custom thank-you page with one-click upsells right after checkout. Average 15–25% of customers accept. If your AOV is ₹800, ReConvert adds ₹120–₹200 per order on autopilot.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">~₹830/mo</span><span class="secret-badge">💎 ROI King</span></div>
+    </div>
+    <div class="card card-yellow">
+      <div class="tool-top">
+        <div class="tool-emoji">⭐</div>
+        <div class="tool-meta">
+          <div class="tool-name">Loox / Judge.me</div>
+          <div class="tool-role">Auto Review Collection</div>
+        </div>
+      </div>
+      <div class="tool-desc">Sends automated photo review request emails 7 days after delivery. Imports existing AliExpress reviews to launch with social proof day one. Reviews are the biggest conversion lever.</div>
+      <div class="tool-footer"><span class="cost-tag cost-paid">₹830–₹1,700/mo</span></div>
+    </div>
+    <div class="card card-orange">
+      <div class="tool-top">
+        <div class="tool-emoji">🔗</div>
+        <div class="tool-meta">
+          <div class="tool-name">Make.com + Zapier</div>
+          <div class="tool-role">Master Automation Engine</div>
+        </div>
+      </div>
+      <div class="tool-desc">Connects every tool. When order placed → notify supplier → update tracking → email customer → log to sheet → trigger upsell sequence. The invisible employee that never sleeps.</div>
+      <div class="tool-footer"><span class="cost-tag cost-free">Free tier available</span></div>
+    </div>
+  </div>
+
+  <div class="alert alert-cyan">
+    <div class="alert-icon">💡</div>
+    <div><strong>Monthly AI tool cost: ₹12,000–₹20,000.</strong> At ₹1L/month revenue and 65% margins, your tools are just 12–20% of profit. After month 3, tools cost under 5% of revenue. Start with Shopify + AutoDS + Tidio Free only, then add tools as revenue grows.</div>
+  </div>
+</section>
+
+<!-- ===================== WINNING PRODUCTS ===================== -->
+<section id="products" class="section">
+  <div class="sec-title">Winning Product Formula</div>
+  <p class="sec-desc">The exact criteria for a ₹1L/month product — and current categories that match. Not available products; criteria patterns that repeat every season.</p>
+
+  <div class="alert alert-yellow">
+    <div class="alert-icon">🎯</div>
+    <div><strong>The Golden Rule:</strong> Never be the first to sell a product. Find something already selling on TikTok/Facebook for 2–4 weeks, then list it with better copy, lower price, or faster shipping. Let others do the testing — you harvest the proven demand.</div>
+  </div>
+
+  <div class="sub-title">📐 The 7-Point Winning Product Checklist</div>
+  <p class="sub-desc">Every product you test must tick 5+ of these 7 boxes.</p>
+  <div class="grid2" style="margin-bottom: 32px;">
+    <div class="hack-card h-cyan">
+      <div class="hack-num">01</div>
+      <div class="hack-icon">💰</div>
+      <div class="hack-title">3× Price Rule (Minimum)</div>
+      <div class="hack-body">Buy for ₹200–₹400. Sell for ₹800–₹1,200. After ad spend, shipping, and fees, you need 3× markup just to break even. Anything under 3× is a money pit.</div>
+      <div class="hack-tip">Sweet spot: ₹300 cost → ₹999 sell price = 59% margin after ads</div>
+    </div>
+    <div class="hack-card h-green">
+      <div class="hack-num">02</div>
+      <div class="hack-icon">📦</div>
+      <div class="hack-title">Solves a Visible Problem</div>
+      <div class="hack-body">Pain-relieving products (back pain, sleep, posture) massively outperform novelty items. When someone sees the product, they immediately think "I need this" — not "that's cool."</div>
+      <div class="hack-tip">Examples: posture correctors, blue-light glasses, neck massagers</div>
+    </div>
+    <div class="hack-card h-pink">
+      <div class="hack-num">03</div>
+      <div class="hack-icon">😮</div>
+      <div class="hack-title">Wow Factor in 3 Seconds</div>
+      <div class="hack-body">The product must be demonstrable in a 3-second video clip. If you can't show what it does in a short Reel/TikTok, your ad costs will be 4× higher. Visual products win.</div>
+      <div class="hack-tip">A product that looks incredible in action = organic shares = free traffic</div>
+    </div>
+    <div class="hack-card h-yellow">
+      <div class="hack-num">04</div>
+      <div class="hack-icon">🏪</div>
+      <div class="hack-title">Not in Amazon Top 100</div>
+      <div class="hack-body">Check if the product is in Amazon's bestsellers list. If it's there, Amazon Prime kills you on delivery time and price. Win by being in categories Amazon ignores.</div>
+      <div class="hack-tip">Amazon blind spots: quirky gadgets, niche hobby tools, trending wellness items</div>
+    </div>
+    <div class="hack-card h-purple">
+      <div class="hack-num">05</div>
+      <div class="hack-icon">🔄</div>
+      <div class="hack-title">Repeat Purchase Potential</div>
+      <div class="hack-body">Consumables or accessory-heavy products let you profit from repeat orders without spending on ads again. Razor-and-blades model. First order pays for ads; second order is pure profit.</div>
+      <div class="hack-tip">LED bulbs, skincare, coffee accessories, printer cartridges</div>
+    </div>
+    <div class="hack-card h-orange">
+      <div class="hack-num">06</div>
+      <div class="hack-icon">⚖️</div>
+      <div class="hack-title">Under 500g Shipping Weight</div>
+      <div class="hack-body">Products under 500g ship via ePacket or AliExpress Standard Shipping for ₹100–₹200. Heavy products have ₹500–₹1,500 shipping costs that destroy margins silently.</div>
+      <div class="hack-tip">Target: <300g with free shipping from supplier = maximum margin</div>
+    </div>
+    <div class="hack-card h-cyan">
+      <div class="hack-num">07</div>
+      <div class="hack-icon">📈</div>
+      <div class="hack-title">Trending Up (Not Saturated)</div>
+      <div class="hack-body">Use Google Trends to verify the search volume is growing month-over-month. A product with 10K searches growing 20% monthly is better than 100K searches declining. Catch the wave before the peak.</div>
+      <div class="hack-tip">Google Trends: 30-day view → upward slope = green light</div>
+    </div>
+  </div>
+
+  <div class="sub-title">🏆 Current High-Margin Product Categories</div>
+  <p class="sub-desc">Categories proven by Minea data to have strong ad performance in India market right now.</p>
+
+  <div class="product-table">
+    <div class="pt-head">
+      <div>Category / Product Type</div>
+      <div>Buy Price</div>
+      <div>Sell Price</div>
+      <div>Competition</div>
+      <div>Margin (est.)</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">🔋 Portable EV / USB Chargers</div>
+      <div class="pt-vol">₹150</div>
+      <div class="pt-vol">₹699</div>
+      <div class="pt-comp comp-low">Low</div>
+      <div><span class="profit-badge">~62%</span></div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">💆 Neck / Shoulder Massagers</div>
+      <div class="pt-vol">₹400</div>
+      <div class="pt-vol">₹1,499</div>
+      <div class="pt-comp comp-low">Low</div>
+      <div><span class="profit-badge">~58%</span></div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">🌿 Posture Correctors</div>
+      <div class="pt-vol">₹180</div>
+      <div class="pt-vol">₹799</div>
+      <div class="pt-comp comp-med">Medium</div>
+      <div><span class="profit-badge">~55%</span></div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">💡 Aesthetic LED Desk Lamps</div>
+      <div class="pt-vol">₹250</div>
+      <div class="pt-vol">₹1,199</div>
+      <div class="pt-comp comp-low">Low</div>
+      <div><span class="profit-badge">~65%</span></div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">🎮 Phone Grip / Stand Accessories</div>
+      <div class="pt-vol">₹80</div>
+      <div class="pt-vol">₹399</div>
+      <div class="pt-comp comp-med">Medium</div>
+      <div><span class="profit-badge">~52%</span></div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">🧴 Skin Barrier / Gua Sha Tools</div>
+      <div class="pt-vol">₹120</div>
+      <div class="pt-vol">₹599</div>
+      <div class="pt-comp comp-low">Low</div>
+      <div><span class="profit-badge">~68%</span></div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">🏃 Resistance Band Kits</div>
+      <div class="pt-vol">₹220</div>
+      <div class="pt-vol">₹899</div>
+      <div class="pt-comp comp-med">Medium</div>
+      <div><span class="profit-badge">~57%</span></div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">☕ Portable Blender / Mixer</div>
+      <div class="pt-vol">₹350</div>
+      <div class="pt-vol">₹1,299</div>
+      <div class="pt-comp comp-low">Low</div>
+      <div><span class="profit-badge">~61%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AUTOMATION PIPELINE ===================== -->
+<section id="pipeline" class="section">
+  <div class="sec-title">The Zero-Touch Automation Pipeline</div>
+  <p class="sec-desc">Once built, this pipeline runs 24/7 without you. Customer clicks "Buy" — your store handles everything from order placement to delivery tracking to review collection. Automatically.</p>
+
+  <div class="alert alert-green">
+    <div class="alert-icon">⚡</div>
+    <div><strong>Active time required: 2–3 hours PER WEEK</strong> after initial setup. That's it. The rest is the machine doing the work — here's exactly how it works.</div>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipeline-step">
+      <div class="step-circle">1</div>
+      <div class="step-body">
+        <div class="step-title">Customer Places Order → Shopify Auto-Processes</div>
+        <div class="step-desc">Shopify receives payment, validates the order, and triggers all connected automations simultaneously. Payment goes directly to your account. Zero manual intervention from step one.</div>
+        <div class="step-tags">
+          <span class="tag tag-c">Shopify Payments</span>
+          <span class="tag tag-g">Razorpay / UPI</span>
+          <span class="tag tag-y">Auto-invoice</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-step">
+      <div class="step-circle">2</div>
+      <div class="step-body">
+        <div class="step-title">AutoDS Places Supplier Order Automatically</div>
+        <div class="step-desc">AutoDS detects the new order and instantly places it with your AliExpress/CJ supplier using the customer's shipping address. No login needed. No copy-paste. Supplier gets the order in under 60 seconds.</div>
+        <div class="step-tags">
+          <span class="tag tag-c">AutoDS Engine</span>
+          <span class="tag tag-g">AliExpress API</span>
+          <span class="tag tag-p">CJ Dropshipping</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-step">
+      <div class="step-circle">3</div>
+      <div class="step-body">
+        <div class="step-title">Klaviyo Sends Automated "Order Confirmed" Email</div>
+        <div class="step-desc">Pre-written email sequence fires: order confirmation (instant), shipped notification (when tracking updates), delivery confirmation (72h after expected delivery date). All written once by you or Claude — runs forever.</div>
+        <div class="step-tags">
+          <span class="tag tag-y">Klaviyo Flows</span>
+          <span class="tag tag-g">Auto-tracking sync</span>
+          <span class="tag tag-c">SMS option</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-step">
+      <div class="step-circle">4</div>
+      <div class="step-body">
+        <div class="step-title">Tidio AI Handles All Customer Questions</div>
+        <div class="step-desc">The Lyro AI engine trained on your store's FAQs, shipping policy, and return rules answers 70%+ of queries without you. "Where's my order?" "What's your return policy?" "Does this fit X?" — all handled automatically.</div>
+        <div class="step-tags">
+          <span class="tag tag-r">Tidio Lyro AI</span>
+          <span class="tag tag-g">24/7 instant replies</span>
+          <span class="tag tag-p">WhatsApp connect</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-step">
+      <div class="step-circle">5</div>
+      <div class="step-body">
+        <div class="step-title">ReConvert Fires Post-Purchase Upsell Page</div>
+        <div class="step-desc">Immediately after checkout confirmation, a custom thank-you page offers a complementary product with one-click add. No re-entering card details. 15–25% of customers accept. This alone can add ₹15,000–₹25,000 monthly to your revenue.</div>
+        <div class="step-tags">
+          <span class="tag tag-y">ReConvert</span>
+          <span class="tag tag-c">One-click upsell</span>
+          <span class="tag tag-o">Order bump</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-step">
+      <div class="step-circle">6</div>
+      <div class="step-body">
+        <div class="step-title">Loox Auto-Requests Photo Reviews (Day 7 Post-Delivery)</div>
+        <div class="step-desc">7 days after delivery confirmation, Loox sends a branded email asking for a photo review with a small discount incentive for their next purchase. Converts 12–18% of customers into reviewers. Reviews compound your conversion rate permanently.</div>
+        <div class="step-tags">
+          <span class="tag tag-y">Loox App</span>
+          <span class="tag tag-g">Discount incentive</span>
+          <span class="tag tag-c">Photo reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-step">
+      <div class="step-circle">7</div>
+      <div class="step-body">
+        <div class="step-title">Klaviyo Win-Back Sequence (Day 30 + Day 60)</div>
+        <div class="step-desc">30 days after purchase, Klaviyo automatically sends a "We miss you" email with a 10% discount. Day 60: a last-chance offer. This recovers 8–15% of one-time buyers and turns them into repeat customers — at zero ad cost.</div>
+        <div class="step-tags">
+          <span class="tag tag-y">Klaviyo Win-Back</span>
+          <span class="tag tag-g">Discount codes</span>
+          <span class="tag tag-r">Segment triggers</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-step">
+      <div class="step-circle">8</div>
+      <div class="step-body">
+        <div class="step-title">AutoDS Monitors & Reprices 24/7</div>
+        <div class="step-desc">If your supplier raises their price, AutoDS detects it and either auto-adjusts your selling price or pauses the listing to prevent losses. Price wars handled. Stockouts paused. You wake up with problems already solved.</div>
+        <div class="step-tags">
+          <span class="tag tag-c">AutoDS Price Monitor</span>
+          <span class="tag tag-g">Stock sync</span>
+          <span class="tag tag-p">Auto-pause rules</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-cyan" style="margin-top:32px;">
+    <div class="alert-icon">🧠</div>
+    <div><strong>Your only weekly task:</strong> Review ad performance dashboard (30 min), check for any customer issues Tidio escalated (15 min), and approve the next week's ad creative batch from AdCreative.ai (30 min). Everything else is automated.</div>
+  </div>
+</section>
+
+<!-- ===================== GROWTH HACKS ===================== -->
+<section id="hacks" class="section">
+  <div class="sec-title">15 Sneaky Growth Hacks</div>
+  <p class="sec-desc">Most dropshippers never discover these. Each hack below is a standalone revenue lever — implement 5 and you're at ₹50K/month. All 15 running = ₹1L+ territory.</p>
+
+  <div class="grid2">
+    <div class="hack-card h-pink">
+      <div class="hack-num">01</div>
+      <div class="hack-icon">📸</div>
+      <div class="hack-title">The AliExpress Review Import Trick</div>
+      <div class="hack-body">Use the Loox AliExpress import feature or DSers to pull hundreds of real customer reviews (with photos) from your supplier's AliExpress listing directly into your Shopify store. Launch with 200+ reviews on day one. Conversion rates jump 40%.</div>
+      <div class="hack-tip">Tool: Loox → Import Reviews → AliExpress product URL → Done</div>
+    </div>
+
+    <div class="hack-card h-cyan">
+      <div class="hack-num">02</div>
+      <div class="hack-icon">🎯</div>
+      <div class="hack-title">Competitor's Customer Targeting</div>
+      <div class="hack-body">On Facebook Ads, create a custom audience using URL targeting for your competitors' websites. Target people who have visited [competitor].com in the last 30 days. These people ALREADY want the product — they just haven't bought yet. CPC drops by 30–50%.</div>
+      <div class="hack-tip">FB Ads → Audiences → Custom → Website traffic → Enter competitor URL</div>
+    </div>
+
+    <div class="hack-card h-green">
+      <div class="hack-num">03</div>
+      <div class="hack-icon">🎬</div>
+      <div class="hack-title">AI UGC Video Ads (The Big One)</div>
+      <div class="hack-body">Use HeyGen or Synthesia to create "unboxing" style video ads with AI avatars holding your product. Looks identical to organic TikTok content. These outperform professional ads by 2–4× because they feel authentic. Cost: ₹200/video vs ₹5,000 for a real UGC creator.</div>
+      <div class="hack-tip">Tool: HeyGen → Avatar + script → product footage overlay = done</div>
+    </div>
+
+    <div class="hack-card h-yellow">
+      <div class="hack-num">04</div>
+      <div class="hack-icon">💌</div>
+      <div class="hack-title">Abandoned Cart SMS Sequence</div>
+      <div class="hack-body">Email recovery rates are 3–5%. SMS abandoned cart recovery rates are 12–22%. Set up a 3-message sequence: 15 min (gentle reminder), 2 hours (show the product again), 24 hours (10% off code). Use SMSBump or Klaviyo SMS.</div>
+      <div class="hack-tip">Expected recovery: 15–20% of abandoned carts = pure found revenue</div>
+    </div>
+
+    <div class="hack-card h-purple">
+      <div class="hack-num">05</div>
+      <div class="hack-icon">🤝</div>
+      <div class="hack-title">Micro-Influencer Product Seeding</div>
+      <div class="hack-body">DM 50 Instagram micro-influencers (10K–100K followers) in your niche offering a free product in exchange for an honest story post. Cost: ₹400 per product shipped. If 30% post, you get 15 story posts reaching 300K–1.5M people for under ₹20,000. ROI: insane.</div>
+      <div class="hack-tip">Use Heepsy.com to find niche micro-influencers with high engagement rate</div>
+    </div>
+
+    <div class="hack-card h-orange">
+      <div class="hack-num">06</div>
+      <div class="hack-icon">🛡️</div>
+      <div class="hack-title">The Trust Stack (3-Layer Social Proof)</div>
+      <div class="hack-body">Layer 3 trust signals: (1) Photo reviews via Loox on product page, (2) "As seen on" media bar with logos (even if just linked to blog mentions), (3) Real-time sales popup showing "[Name] from Mumbai just bought this." Conversion rate lifts 25–35%.</div>
+      <div class="hack-tip">Apps: Loox + Fomo (sales popup) + Judge.me = full trust stack</div>
+    </div>
+
+    <div class="hack-card h-cyan">
+      <div class="hack-num">07</div>
+      <div class="hack-icon">💲</div>
+      <div class="hack-title">Psychological Pricing + Bundle Anchoring</div>
+      <div class="hack-body">Never sell one item. Always show: "1× for ₹999 | Buy 2 for ₹1,599 | Buy 3 for ₹1,999." Most customers pick option 2. Average order value (AOV) doubles. Same ad spend, double the revenue per click. The most underused tactic in Indian dropshipping.</div>
+      <div class="hack-tip">App: PickyStory or Bundle Builder — set up in 20 mins</div>
+    </div>
+
+    <div class="hack-card h-green">
+      <div class="hack-num">08</div>
+      <div class="hack-icon">🏷️</div>
+      <div class="hack-title">Fake Scarcity + Urgency Timers</div>
+      <div class="hack-body">Add a countdown timer ("Offer ends in 2:47:33") and a low-stock indicator ("Only 7 left!") to every product page. These are reset daily automatically. Studies show urgency increases conversion rate by 8–15%. Apps: Hurrify, Countdown Timer Bar.</div>
+      <div class="hack-tip">Make it believable — "14 left" feels more real than "3 left"</div>
+    </div>
+
+    <div class="hack-card h-pink">
+      <div class="hack-num">09</div>
+      <div class="hack-icon">🔁</div>
+      <div class="hack-title">Subscription Upsell on Consumables</div>
+      <div class="hack-body">If your product is a consumable (skincare, supplements, coffee), add a subscription option with 15% discount. App: Recharge Subscriptions. Even 50 subscribers at ₹800/month = ₹40,000 in predictable monthly recurring revenue. This is the real passive income.</div>
+      <div class="hack-tip">Target: 10–15% of one-time buyers converting to subscription</div>
+    </div>
+
+    <div class="hack-card h-yellow">
+      <div class="hack-num">10</div>
+      <div class="hack-icon">🌍</div>
+      <div class="hack-title">Geo-Price Surge for Tier-1 Cities</div>
+      <div class="hack-body">Use Shopify's geo-detection to show higher prices to users in Mumbai, Delhi, Bangalore, and Hyderabad — where spending power is 2–3× higher. Same product, 20–30% higher price for metro visitors. App: GeoRanker or custom Liquid code.</div>
+      <div class="hack-tip">Mumbai/Delhi visitors: +25% price → same conversion rate → pure margin boost</div>
+    </div>
+
+    <div class="hack-card h-purple">
+      <div class="hack-num">11</div>
+      <div class="hack-icon">🎁</div>
+      <div class="hack-title">The "Free Gift" Threshold Hack</div>
+      <div class="hack-body">Add a free gift (a ₹50 cost item) for orders over ₹1,299 — and show a progress bar on the cart page. "Add ₹300 more to get a free [gift]!" AOV jumps because customers hate missing free stuff. App: Gift Box by Digismoothie.</div>
+      <div class="hack-tip">Choose a gift that has perceived value ₹300+ but costs you ₹50</div>
+    </div>
+
+    <div class="hack-card h-orange">
+      <div class="hack-num">12</div>
+      <div class="hack-icon">📊</div>
+      <div class="hack-title">Lookalike Audience from Buyers (The Compound Loop)</div>
+      <div class="hack-body">Once you have 100+ buyers, upload their email list to Facebook and create a 1% Lookalike Audience. Facebook finds 2M+ people statistically identical to your buyers. Run ads to this audience only. CPA drops 40–60% vs cold targeting. Then repeat every 100 buyers.</div>
+      <div class="hack-tip">100 buyers → Lookalike → CPA drops → more buyers → better Lookalike → repeat</div>
+    </div>
+
+    <div class="hack-card h-cyan">
+      <div class="hack-num">13</div>
+      <div class="hack-icon">📝</div>
+      <div class="hack-title">SEO Blog Content via Claude (Free Organic Traffic)</div>
+      <div class="hack-body">Use Claude to write 10 SEO-optimized blog posts targeting "best [product type] in India 2025" and "how to use [product]" keywords. After 3 months, these rank on Google and drive free organic traffic that costs you ₹0 per click vs ₹15–₹40 for paid ads.</div>
+      <div class="hack-tip">10 blog posts = 300–500 free visitors/day after 90 days compounding</div>
+    </div>
+
+    <div class="hack-card h-green">
+      <div class="hack-num">14</div>
+      <div class="hack-icon">🔍</div>
+      <div class="hack-title">Pinterest Shopping Feed (Ignored Channel)</div>
+      <div class="hack-body">99% of Indian dropshippers ignore Pinterest. But it drives free evergreen traffic for home decor, beauty, and wellness products. Connect your Shopify catalog to Pinterest Shopping — your products appear in Pinterest searches for free. CPM is 4× cheaper than Facebook for female-targeted products.</div>
+      <div class="hack-tip">Niche fit: home decor, skincare, fitness, kitchen gadgets → Pinterest goldmine</div>
+    </div>
+
+    <div class="hack-card h-pink">
+      <div class="hack-num">15</div>
+      <div class="hack-icon">♻️</div>
+      <div class="hack-title">The "Store Clone" Scaling Strategy</div>
+      <div class="hack-body">Once your first store hits ₹50K/month consistently, clone the Shopify store theme, automation flows, and email templates — and launch a second store in a different niche using the same supplier network. Second store reaches profitability 3× faster because the system is already built. This is how ₹1L+ happens.</div>
+      <div class="hack-tip">Store 1: ₹50K + Store 2: ₹35K (faster ramp) = ₹85K month 6</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CALCULATOR ===================== -->
+<section id="calculator" class="section">
+  <div class="sec-title">Revenue Calculator</div>
+  <p class="sec-desc">Model your monthly income based on product margin, order volume, and revenue streams.</p>
+
+  <div class="calc-wrap">
+    <div>
+      <div class="calc-label">Daily orders <span id="ord-out">10</span></div>
+      <input class="calc-slider" type="range" min="1" max="100" value="10" id="ord-slider" oninput="calcRevenue()">
+
+      <div class="calc-label">Average order value (₹) <span id="aov-out">₹999</span></div>
+      <input class="calc-slider" type="range" min="200" max="5000" value="999" id="aov-slider" step="50" oninput="calcRevenue()">
+
+      <div class="calc-label">Product margin (%) <span id="mar-out">60%</span></div>
+      <input class="calc-slider" type="range" min="20" max="80" value="60" id="mar-slider" oninput="calcRevenue()">
+
+      <div class="calc-label">Ad spend / month (₹) <span id="ads-out">₹15,000</span></div>
+      <input class="calc-slider" type="range" min="0" max="100000" value="15000" step="1000" id="ads-slider" oninput="calcRevenue()">
+
+      <div class="calc-label">Upsell / email revenue / month (₹) <span id="ups-out">₹8,000</span></div>
+      <input class="calc-slider" type="range" min="0" max="50000" value="8000" step="500" id="ups-slider" oninput="calcRevenue()">
+    </div>
+
+    <div>
+      <div class="result-panel" style="margin-bottom:14px;">
+        <div class="res-label">Monthly Net Profit</div>
+        <div class="res-num" id="monthly-res">₹0</div>
+        <div class="res-sub" id="daily-res">₹0 / day</div>
+      </div>
+
+      <div class="breakdown">
+        <div class="br-row">
+          <span>Gross revenue / month</span>
+          <span class="v" id="gross-v">₹0</span>
+        </div>
+        <div class="br-row">
+          <span>Product cost (COGS)</span>
+          <span class="v" id="cogs-v" style="color:var(--pink);">-₹0</span>
+        </div>
+        <div class="br-row">
+          <span>Ad spend</span>
+          <span class="v" id="adsv-v" style="color:var(--pink);">-₹0</span>
+        </div>
+        <div class="br-row">
+          <span>Tool costs (est.)</span>
+          <span class="v" style="color:var(--pink);">-₹15,000</span>
+        </div>
+        <div class="br-row">
+          <span>Upsell / email revenue</span>
+          <span class="v" id="ups-v">+₹0</span>
+        </div>
+        <div class="br-row total">
+          <span style="font-weight:700;">Net Profit</span>
+          <span class="v" id="net-v">₹0</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 13px; color: var(--muted);">
+        <strong style="color: var(--text);">To hit ₹1,00,000/month:</strong><br><br>
+        Option A: 33 orders/day at ₹999 AOV, 65% margin, ₹20K ad spend.<br>
+        Option B: 15 orders/day at ₹1,999 AOV, 58% margin — fewer orders, same money.<br><br>
+        <span style="color: var(--cyan);">Higher AOV is almost always easier than higher order volume.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROMPTS ===================== -->
+<section id="prompts" class="section">
+  <div class="sec-title">Copy-Paste AI Prompts</div>
+  <p class="sec-desc">Prompts for every bottleneck in the dropshipping pipeline. Paste into Claude or ChatGPT.</p>
+
+  <div class="prompt-block">
+    <div class="prompt-title">01 — High-Converting Product Description</div>
+    <button class="copy-btn" onclick="copyP(this)">Copy</button>
+    <div class="prompt-text">Write a high-converting Shopify product description for: [PRODUCT NAME]
+
+Target customer: [describe ideal buyer — age, problem they have, lifestyle]
+Main benefit: [what does it solve/improve?]
+Key features: [list 3–5 specs]
+Tone: Confident, benefit-first, no jargon. Indian audience.
+
+Structure:
+1. Headline (one punchy line — lead with the transformation, not the product)
+2. Opening hook (2 sentences: agitate the problem)
+3. Features as benefits (5 bullet points: use "so you can" framing)
+4. Social proof line (reference customer results generically)
+5. CTA (urgency-based, under 8 words)
+
+Also generate: 3 alternate headlines for A/B testing.
+Format: Clean HTML with <h2>, <ul>, <p>, and <strong> tags.</div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-title">02 — Facebook Ad Copy (3 Angles)</div>
+    <button class="copy-btn" onclick="copyP(this)">Copy</button>
+    <div class="prompt-text">Write 3 Facebook ad copy variations for: [PRODUCT]
+Target audience: [audience description]
+Primary benefit: [main value prop]
+Offer: [price / discount / free shipping]
+
+For each variation, write:
+- Angle: (Pain | Curiosity | Social Proof)
+- Hook line (first 3 words must stop the scroll)
+- Body (3–4 sentences max, benefit-driven, conversational Hindi-English mix if appropriate)
+- CTA button text (e.g., Shop Now / Grab Yours / Get 40% Off)
+
+Rules:
+- No emojis except ✅ for bullet points
+- Avoid superlatives: "best", "amazing", "world-class"
+- Lead with emotion, close with logic
+- Under 125 characters for primary text (mobile-first)</div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-title">03 — Customer Support Auto-Reply Templates</div>
+    <button class="copy-btn" onclick="copyP(this)">Copy</button>
+    <div class="prompt-text">Create 8 Tidio chatbot response templates for a Shopify dropshipping store.
+
+Scenarios to cover:
+1. "Where is my order?" (tracking not yet updated)
+2. "Where is my order?" (tracking shows in transit)
+3. "I want to return my product"
+4. "My product arrived damaged"
+5. "The product doesn't match the description"
+6. "How long will shipping take?"
+7. "Do you ship to [city/state]?"
+8. "I haven't received my refund"
+
+For each template:
+- Tone: Warm, professional, solution-first
+- Include: empathy opener + answer + next step
+- Length: Under 80 words per template
+- End with: offer to escalate if needed
+- Include placeholder variables: {{order_id}}, {{customer_name}}, {{tracking_link}}</div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-title">04 — Email Abandoned Cart Sequence (3 Emails)</div>
+    <button class="copy-btn" onclick="copyP(this)">Copy</button>
+    <div class="prompt-text">Write a 3-email abandoned cart recovery sequence for a Shopify store selling: [PRODUCT CATEGORY]
+
+Email 1 — Send 15 minutes after abandonment:
+- Subject: No discount. Just a gentle reminder.
+- Body: Acknowledge they left something behind. Show product image slot. One-sentence benefit reminder. CTA button.
+- Length: Under 60 words body.
+
+Email 2 — Send 2 hours after abandonment:
+- Subject: "Still thinking about it? Here's why people love it →"
+- Body: Lead with a customer review quote (write a realistic one). Address 1 common objection. CTA button.
+- Length: Under 80 words.
+
+Email 3 — Send 24 hours after abandonment:
+- Subject: "Last chance — 10% off just for you (expires tonight)"
+- Body: Create urgency with expiring discount code {{DISCOUNT_CODE}}. Show what they're missing. Final CTA.
+- Length: Under 70 words.
+
+Rules: Conversational tone. No corporate language. Mobile-optimized (short lines). Include subject line preview text for each.</div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-title">05 — SEO Blog Post (Organic Traffic)</div>
+    <button class="copy-btn" onclick="copyP(this)">Copy</button>
+    <div class="prompt-text">Write a 1,200-word SEO blog post targeting the keyword: "[KEYWORD]" (e.g., "best neck massager in India 2025")
+
+Target audience: Indian buyers researching before purchase
+Tone: Helpful, expert, no fluff. Like a trusted friend who did the research for you.
+
+Structure:
+H1: Include exact keyword
+Intro (100w): Hook with relatable problem + promise of solution
+H2: Why [problem] is more common than you think (150w)
+H2: What to look for when buying [product] (200w — 5 criteria as subpoints)
+H2: Top 3 options ranked (300w — our product as #1, 2 real competitors as #2/#3)
+H2: Our pick: [Your Product Name] — full breakdown (200w)
+H2: Final verdict + where to buy (100w — CTA to your store)
+Meta description (155 chars): Include keyword, benefit, and CTA.
+
+SEO rules: Use keyword in H1, first paragraph, one H2, and naturally 3× in body. No keyword stuffing.</div>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section id="roadmap" class="section">
+  <div class="sec-title">90-Day Path to ₹1L/Month</div>
+  <p class="sec-desc">Broken down into 3 phases. Each phase has a single goal. Don't skip phases or run them in parallel — sequence matters.</p>
+
+  <div class="alert alert-yellow">
+    <div class="alert-icon">⚠️</div>
+    <div><strong>Honest timeline:</strong> ₹1L/month is achievable in 3–6 months with the right product and consistent ad testing. Most people fail because they switch products too early (before 7 days of data) or too late (after 30 days of losses). Data, not feelings, decides.</div>
+  </div>
+
+  <div style="margin-bottom:24px; background:var(--card); border:1px solid rgba(0,229,255,0.15); border-radius:14px; padding:20px;">
+    <div style="font-size:13px; font-weight:700; color:var(--cyan); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px; font-family:var(--mono);">PHASE 1: FOUNDATION (Days 1–30)</div>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:16px;">Goal: Get your first 10 paid orders. Prove the product works before scaling ad spend.</div>
+    <div class="timeline">
+      <div class="tl">
+        <div class="tl-badge">Day 1–3</div>
+        <div>
+          <div class="tl-title">Store Setup & Tool Installation</div>
+          <div class="tl-desc">Create Shopify store (₹1 trial). Install AutoDS, Tidio, Loox, ReConvert, Klaviyo. Pick 1 niche. Import 5 products with AI-written descriptions.</div>
+          <div class="tl-kpi"><span class="kpi">5 products live</span><span class="kpi">All automations tested</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="tl-badge">Day 4–7</div>
+        <div>
+          <div class="tl-title">Product Research Sprint (Minea + PiPiAds)</div>
+          <div class="tl-desc">Find 3 winning product candidates using Minea's trending filter. Verify with Dropship.io competitor store analysis. Pick 1 hero product to test first.</div>
+          <div class="tl-kpi"><span class="kpi">1 hero product selected</span><span class="kpi">2 backup products ready</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="tl-badge">Day 8–14</div>
+        <div>
+          <div class="tl-title">First Ad Campaign (₹500/day budget)</div>
+          <div class="tl-desc">Launch 3 Facebook ad sets with AdCreative.ai creatives. 3 different audiences: interest targeting, broad, and one competitor website audience. Run 7 days without touching anything.</div>
+          <div class="tl-kpi"><span class="kpi">₹3,500 test budget</span><span class="kpi">Data only — no edits</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="tl-badge">Day 15–21</div>
+        <div>
+          <div class="tl-title">Read Data. Kill Losers. Scale Winner.</div>
+          <div class="tl-desc">Kill any ad set with CPC over ₹25 or 0 purchases. Double budget on the winner. If no winners — test a new creative angle, not a new product yet. Test copy, not product.</div>
+          <div class="tl-kpi"><span class="kpi">Target: 3–5 orders</span><span class="kpi">ROAS target: 1.5×</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="tl-badge">Day 22–30</div>
+        <div>
+          <div class="tl-title">Optimize Store Conversion Rate</div>
+          <div class="tl-desc">Add bundle offers, urgency timer, "Only X left" stock counter. Install Microsoft Clarity (free heatmaps) to see where visitors drop off. Fix 3 biggest friction points.</div>
+          <div class="tl-kpi"><span class="kpi">CVR target: 2–3%</span><span class="kpi">AOV target: ₹1,200+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:24px; background:var(--card); border:1px solid rgba(0,255,136,0.15); border-radius:14px; padding:20px;">
+    <div style="font-size:13px; font-weight:700; color:var(--green); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px; font-family:var(--mono);">PHASE 2: SCALING (Days 31–60)</div>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:16px;">Goal: Reach ₹25,000–₹50,000/month. Scale winning ads. Add email revenue. Activate all growth hacks.</div>
+    <div class="timeline">
+      <div class="tl">
+        <div class="tl-badge green">Day 31–40</div>
+        <div>
+          <div class="tl-title">Scale Winning Ad Set to ₹2,000–₹3,000/day</div>
+          <div class="tl-desc">Increase budget 20% every 3 days (not 2×overnight). Create lookalike audiences from your first 50 buyers. Launch Google Shopping ads as a second traffic channel.</div>
+          <div class="tl-kpi"><span class="kpi">Target: 20+ orders/day</span><span class="kpi">Dual traffic sources</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="tl-badge green">Day 41–50</div>
+        <div>
+          <div class="tl-title">Activate All Klaviyo Email Flows</div>
+          <div class="tl-desc">Set up: abandoned cart (3-email), welcome series (3-email), post-purchase upsell (1-email), win-back (2-email). These 9 emails will generate ₹15,000–₹30,000/month on pure autopilot within 60 days.</div>
+          <div class="tl-kpi"><span class="kpi">9 emails live</span><span class="kpi">Email revenue: ₹10K+/mo</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="tl-badge green">Day 51–60</div>
+        <div>
+          <div class="tl-title">Micro-Influencer Seeding Campaign</div>
+          <div class="tl-desc">Send free products to 30 micro-influencers. Negotiate story posts + link in bio for 48 hours. Collect UGC content for your next round of ads — authentic content = 3× better ad performance than studio shots.</div>
+          <div class="tl-kpi"><span class="kpi">30 DMs sent</span><span class="kpi">10+ posts = win</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:24px; background:var(--card); border:1px solid rgba(255,229,0,0.15); border-radius:14px; padding:20px;">
+    <div style="font-size:13px; font-weight:700; color:var(--yellow); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px; font-family:var(--mono);">PHASE 3: THE ₹1L SYSTEM (Days 61–90)</div>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:16px;">Goal: Hit ₹1,00,000 net profit. Build the second store. Make this truly passive.</div>
+    <div class="timeline">
+      <div class="tl">
+        <div class="tl-badge gold">Day 61–70</div>
+        <div>
+          <div class="tl-title">Add 2nd Product to Store + Cross-Sell</div>
+          <div class="tl-desc">Add a complementary product to upsell in Klaviyo flows and ReConvert. One hero product → two products doubles LTV without doubling ad spend. Cross-sell in thank-you emails.</div>
+          <div class="tl-kpi"><span class="kpi">LTV target: ₹1,800+</span><span class="kpi">Cross-sell rate: 20%</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="tl-badge gold">Day 71–80</div>
+        <div>
+          <div class="tl-title">Hire ₹8,000/month VA for Customer Service</div>
+          <div class="tl-desc">Hire a Filipino or Indian VA on OnlineJobs.ph to handle the 30% of Tidio chats that need human follow-up. Free your weekly 3 hours to focus on scaling. The VA pays for itself in 2 days of freed-up scaling work.</div>
+          <div class="tl-kpi"><span class="kpi">₹8K/mo VA cost</span><span class="kpi">Your time: pure strategy</span></div>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="tl-badge gold">Day 81–90</div>
+        <div>
+          <div class="tl-title">Clone Store into Niche #2 → The Compounding Begins</div>
+          <div class="tl-desc">Duplicate Shopify store theme + all apps + all Klaviyo flows. Change products, branding, and ad creatives. Second store launches at ₹0 system setup cost — just product cost + ad testing. ₹50K store 1 + ₹30K store 2 = ₹80K month 4. Add store 3 at month 5.</div>
+          <div class="tl-kpi"><span class="kpi">Store 2 live in 1 week</span><span class="kpi">Month 6 target: ₹1L+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,rgba(0,229,255,0.06),rgba(0,255,136,0.04)); border:1px solid rgba(0,229,255,0.2); border-radius:14px; padding:24px; margin-top:8px;">
+    <div style="font-size:16px; font-weight:700; margin-bottom:12px;">🔑 The One Thing Nobody Tells Indian Dropshippers</div>
+    <div style="font-size:14px; color:var(--muted); line-height:1.85;">
+      The ₹1L/month number is not about finding a "magic product." It's about <strong style="color:var(--text);">building a conversion system so good</strong> that even an average product becomes profitable. 
+      Stores with great copy, fast shipping, real reviews, and automated retention sequences consistently outperform stores with "winning products" but bad execution.
+      <br><br>
+      The secret weapon: <strong style="color:var(--cyan);">supplier relationships.</strong> After 3 months and 500+ orders, contact your CJ or AliExpress supplier directly. Negotiate private labelling, custom packaging, and lower costs. 
+      That's when margins jump from 55% to 72% — and ₹1L/month becomes <strong style="color:var(--yellow);">₹1.5L/month with the exact same traffic.</strong>
+    </div>
+  </div>
+</section>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function calcRevenue() {
+  const orders  = parseInt(document.getElementById('ord-slider').value);
+  const aov     = parseInt(document.getElementById('aov-slider').value);
+  const margin  = parseInt(document.getElementById('mar-slider').value) / 100;
+  const adSpend = parseInt(document.getElementById('ads-slider').value);
+  const upsell  = parseInt(document.getElementById('ups-slider').value);
+
+  document.getElementById('ord-out').textContent  = orders;
+  document.getElementById('aov-out').textContent  = '₹' + aov.toLocaleString('en-IN');
+  document.getElementById('mar-out').textContent  = Math.round(margin * 100) + '%';
+  document.getElementById('ads-out').textContent  = '₹' + adSpend.toLocaleString('en-IN');
+  document.getElementById('ups-out').textContent  = '₹' + upsell.toLocaleString('en-IN');
+
+  const gross   = orders * 30 * aov;
+  const cogs    = Math.round(gross * (1 - margin));
+  const toolCost = 15000;
+  const net     = gross - cogs - adSpend - toolCost + upsell;
+  const daily   = Math.round(net / 30);
+
+  document.getElementById('gross-v').textContent  = '₹' + gross.toLocaleString('en-IN');
+  document.getElementById('cogs-v').textContent   = '-₹' + cogs.toLocaleString('en-IN');
+  document.getElementById('adsv-v').textContent   = '-₹' + adSpend.toLocaleString('en-IN');
+  document.getElementById('ups-v').textContent    = '+₹' + upsell.toLocaleString('en-IN');
+  document.getElementById('net-v').textContent    = '₹' + Math.max(0,net).toLocaleString('en-IN');
+  document.getElementById('monthly-res').textContent = '₹' + Math.max(0,net).toLocaleString('en-IN');
+  document.getElementById('daily-res').textContent   = '₹' + Math.max(0,daily).toLocaleString('en-IN') + ' / day';
+}
+calcRevenue();
+
+function copyP(btn) {
+  const text = btn.parentElement.querySelector('.prompt-text').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied';
+    setTimeout(() => btn.textContent = 'Copy', 1600);
+  });
+}
+</script>
+</body>
+</html>
